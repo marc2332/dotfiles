@@ -15,7 +15,8 @@
     "npm:pi-review",
     "npm:pi-codex-usage",
     "npm:pi-subagents",
-    "git:github.com/johnlindquist/pi-emphasis"
+    "git:github.com/johnlindquist/pi-emphasis",
+    "npm:pi-goal-x"
   ],
   "skills": [
     "/home/marc/.config/dotfiles/.claude/skills/rust",
