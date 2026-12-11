@@ -19,9 +19,9 @@
     "npm:pi-goal-x"
   ],
   "skills": [
-    "/home/marc/.config/dotfiles/.claude/skills/rust",
-    "/home/marc/.config/dotfiles/.claude/skills/tidyup",
-    "/home/marc/.config/dotfiles/.claude/skills/github-gh-cli",
+    "/home/marc/.config/dotfiles/skills/rust",
+    "/home/marc/.config/dotfiles/skills/tidyup",
+    "/home/marc/.config/dotfiles/skills/github-gh-cli",
     "/home/marc/Projects/freya/trunk/plugins/freya/skills/freya",
     "/home/marc/Projects/marcgit/trunk/skills/marcgit"
   ],
