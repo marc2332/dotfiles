@@ -38,7 +38,11 @@ let pi_dir = ($env.HOME | path join ".pi" "agent")
 
 link-managed ($pi_config | path join "settings.json") ($pi_dir | path join "settings.json")
 link-managed ($pi_config | path join "models.json") ($pi_dir | path join "models.json")
-link-managed ($pi_config | path join "sandbox.json") ($pi_dir | path join "sandbox.json")
+let config_home = ($env.XDG_CONFIG_HOME? | default ($env.HOME | path join ".config"))
+let nono_profiles = ($config_home | path join "nono" "profiles")
+mkdir $nono_profiles
+^install -d -m 700 ($pi_dir | path join "nono-tmp")
+cp ($pi_config | path join "nono.json") ($nono_profiles | path join "pi-local.json")
 link-managed ($pi_config | path join "AGENTS.md") ($pi_dir | path join "AGENTS.md")
 link-managed ($pi_config | path join "extensions") ($pi_dir | path join "extensions")
 link-managed ($repo | path join "skills" "tidyup") ($pi_dir | path join "skills" "tidyup")

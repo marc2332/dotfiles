@@ -1,9 +1,37 @@
 {
-  "enabled": true,
-  "sandboxUserShell": true,
-  "permissionPromptTimeoutSeconds": 600,
+  "extends": "nolabs-ai/pi",
+  "filesystem": {
+    "allow": ["$HOME/Projects", "$HOME/.local/share/direnv/allow"],
+    "read": [
+      "$HOME/.local/share/pi-node",
+      "$HOME/.local/share/gh/extensions",
+      "$HOME/.config/dotfiles",
+      "$HOME/.config/direnv",
+      "$HOME/.local/share/direnv",
+      "/nix/var/nix/db"
+    ],
+    "read_file": ["$HOME/.config/nix/nix.conf"]
+  },
+  "environment": {
+    "deny_vars": [
+      "GH_TOKEN",
+      "GITHUB_TOKEN"
+    ],
+    "set_vars": {
+      "GH_CONFIG_DIR": "$HOME/.pi/agent/gh-sandbox",
+      "JITI_FS_CACHE": "true",
+      "NIX_CONFIG": "extra-experimental-features = read-only-local-store",
+      "NIX_REMOTE": "local?read-only=true",
+      "NODE_OPTIONS": "--disable-warning=UNDICI-EHPA",
+      "PI_SUBAGENTS_TEMP_ROOT": "$HOME/.pi/agent/nono-subagents",
+      "TMPDIR": "$HOME/.pi/agent/nono-tmp"
+    }
+  },
   "network": {
-    "allowedDomains": [
+    "allow_domain": [
+      "chatgpt.com",
+      "api.openai.com",
+      "auth.openai.com",
       "github.com",
       "*.github.com",
       "githubusercontent.com",
@@ -181,25 +209,55 @@
       "datasets-server.huggingface.co",
       "www.githubstatus.com"
     ],
-    "deniedDomains": []
+    "credentials": [
+      "github",
+      "github_git"
+    ],
+    "custom_credentials": {
+      "github": {
+        "upstream": "https://api.github.com",
+        "credential_key": "cmd://github",
+        "inject_header": "Authorization",
+        "credential_format": "Bearer {}",
+        "env_var": "GH_TOKEN",
+        "endpoint_rules": [
+          { "method": "GET", "path": "/**" },
+          { "method": "POST", "path": "/graphql" }
+        ]
+      },
+      "github_git": {
+        "upstream": "https://github.com",
+        "credential_key": "cmd://github_git",
+        "credential_format": "Basic {}",
+        "env_var": "PI_GITHUB_GIT_TOKEN",
+        "endpoint_rules": [
+          { "method": "GET", "path": "/*/*/info/refs" },
+          { "method": "POST", "path": "/*/*/git-upload-pack" },
+          { "method": "POST", "path": "/*/*/git-receive-pack" }
+        ]
+      }
+    }
   },
-  "filesystem": {
-    "allowRead": [
-      "/home/marc",
-      "/home/marc/.config/dotfiles",
-      "/nix",
-      "/tmp"
-    ],
-    "allowWrite": [
-      "/home/marc",
-      "/home/marc/.config/dotfiles",
-      "/tmp"
-    ],
-    "denyWrite": [
-      ".env",
-      ".env.*",
-      "*.pem",
-      "*.key"
-    ]
+  "credential_capture": {
+    "github": {
+      "command": [
+        "/usr/bin/gh",
+        "auth",
+        "token",
+        "--hostname",
+        "github.com"
+      ],
+      "timeout_secs": 5,
+      "cache_ttl_secs": 900
+    },
+    "github_git": {
+      "command": [
+        "/usr/bin/bash",
+        "-c",
+        "set -o pipefail; token=$(/usr/bin/gh auth token --hostname github.com) || exit 1; printf 'x-access-token:%s' \"$token\" | /usr/bin/base64 -w0"
+      ],
+      "timeout_secs": 5,
+      "cache_ttl_secs": 900
+    }
   }
 }

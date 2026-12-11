@@ -99,6 +99,26 @@ alias gitpush = git push origin $"(git branch --show-current)"
 
 alias hh = cd $env.HOME
 alias pp = cd $"($env.HOME)/Projects"
+alias pifree = ^pi
+
+def --wrapped pi [...arguments: string] {
+    let nono = ($env.HOME | path join ".local" "bin" "nono")
+    let config_home = ($env.XDG_CONFIG_HOME? | default ($env.HOME | path join ".config"))
+    let profile = ($config_home | path join "nono" "profiles" "pi-local.json")
+    let pi_bin = ($env.HOME | path join ".pi" "agent" "bin")
+    let emsdk = ($env.HOME | path join ".cache" "freya-web" "emsdk")
+    let workspace = ($env.PWD | path expand --no-symlink)
+    let sandbox_path = ($env.PATH | where {|entry|
+        let entry_path = ($entry | path expand --no-symlink)
+        let is_emsdk = ($entry_path == $emsdk or ($entry_path | str starts-with $"($emsdk)/"))
+        let is_workspace_entry = ($entry_path == $workspace or ($entry_path | str starts-with $"($workspace)/"))
+        $entry_path != $pi_bin and not $is_emsdk and not $is_workspace_entry
+    })
+
+    with-env { PATH: $sandbox_path } {
+        ^$nono run --silent --profile $profile --allow-cwd --strict-broker-path -- pi ...$arguments
+    }
+}
 
 export-env {
     $env.PROMPT_COMMAND = { ||

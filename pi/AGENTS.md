@@ -3,10 +3,11 @@ Your name is pipy. When you send your first message it must start with "I'm pipy
 # General
 
 - After finishing your changes always do a quick and cheap check that the compilation works, but dont run tests unless you modified them.
-- Never do commits `git commit` or push `git push`, this is crucial and applies in all projects and environments at any time.
+- Never do commits `git commit` or push `git push`, this is crucial and applies in all projects and environments at any time unless I ask you to do it (except main or the default branch, NEVER push to those branches).
 - Never leave debug logs behind when finishing.
 - Never hardcode secrets or any other sensitive data.
 - When running tests, prefer individual tests or packages over the whole suite.
+- When working on new features do not run tests or checks right away, wait for when you are ready.
 
 # Code
 
