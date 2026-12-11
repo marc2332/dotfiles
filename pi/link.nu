@@ -46,3 +46,4 @@ cp ($pi_config | path join "nono.json") ($nono_profiles | path join "pi-local.js
 link-managed ($pi_config | path join "AGENTS.md") ($pi_dir | path join "AGENTS.md")
 link-managed ($pi_config | path join "extensions") ($pi_dir | path join "extensions")
 link-managed ($repo | path join "skills" "tidyup") ($pi_dir | path join "skills" "tidyup")
+link-managed ($repo | path join "skills" "update-branch") ($pi_dir | path join "skills" "update-branch")
