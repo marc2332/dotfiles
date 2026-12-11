@@ -1,7 +1,9 @@
 {
   "extends": "nolabs-ai/pi",
+  "meta": { "name": "pi-local", "version": "1.0.0" },
   "filesystem": {
-    "allow": ["$HOME/Projects", "$HOME/.local/share/direnv/allow"],
+    "allow": ["$HOME/Projects", "$HOME/.local/share/direnv/allow", "$HOME/.gnupg"],
+    "bypass_protection": ["$HOME/.gnupg"],
     "read": [
       "$HOME/.local/share/pi-node",
       "$HOME/.local/share/gh/extensions",
