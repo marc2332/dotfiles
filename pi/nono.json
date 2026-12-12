@@ -47,6 +47,12 @@
       "TMPDIR": "$HOME/.pi/agent/nono-tmp"
     }
   },
+  "linux": {
+    "isolate": {
+      "network": true,
+      "loopback": true
+    }
+  },
   "network": {
     "allow_domain": [
       "chatgpt.com",
