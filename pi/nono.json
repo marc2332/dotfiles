@@ -2,7 +2,20 @@
   "extends": "nolabs-ai/pi",
   "meta": { "name": "pi-local", "version": "1.0.0" },
   "filesystem": {
-    "allow": ["$HOME/Projects", "$HOME/.local/share/direnv/allow", "$HOME/.gnupg"],
+    "allow": [
+      "$HOME/Projects",
+      "$HOME/.local/share/direnv/allow",
+      "$HOME/.gnupg",
+      "$HOME/Rust/target",
+      "$HOME/.cargo/registry",
+      "$HOME/.cargo/git",
+      "$HOME/.mg/cache/submodules"
+    ],
+    "allow_file": [
+      "$HOME/.cargo/.global-cache",
+      "$HOME/.cargo/.package-cache",
+      "$HOME/.cargo/.package-cache-mutate"
+    ],
     "bypass_protection": ["$HOME/.gnupg"],
     "read": [
       "$HOME/.local/share/pi-node",
@@ -10,9 +23,14 @@
       "$HOME/.config/dotfiles",
       "$HOME/.config/direnv",
       "$HOME/.local/share/direnv",
-      "/nix/var/nix/db"
+      "/nix/var/nix/db",
+      "/usr/libexec/gcc"
     ],
-    "read_file": ["$HOME/.config/nix/nix.conf"]
+    "read_file": [
+      "$HOME/.config/nix/nix.conf",
+      "$HOME/.local/share/mbx/bin/cargo",
+      "$HOME/.local/share/mbx/bin/mbx-target"
+    ]
   },
   "environment": {
     "deny_vars": [

@@ -101,6 +101,31 @@ alias hh = cd $env.HOME
 alias pp = cd $"($env.HOME)/Projects"
 alias pifree = ^pi
 
+def nono-promote [] {
+    if ($env.NONO_CAP_FILE? | is-not-empty) {
+        error make { msg: "Run nono-promote from a Nushell outside the nono sandbox." }
+    }
+
+    let nono = ($env.HOME | path join ".local" "bin" "nono")
+    let config_home = ($env.XDG_CONFIG_HOME? | default ($env.HOME | path join ".config"))
+    let source = ($env.HOME | path join ".config" "dotfiles" "pi" "nono.json")
+    let nono_config = ($config_home | path join "nono")
+    let installed_profile = ($nono_config | path join "profiles" "pi-local.json")
+    let drafts = ($nono_config | path join "profile-drafts")
+    let draft = ($drafts | path join "pi-local.json")
+    let base = ($drafts | path join "pi-local.base")
+
+    ^$nono profile validate --strict $source
+    mkdir $drafts
+    if ($installed_profile | path exists) {
+        open --raw $installed_profile | hash sha256 | save --raw --force $base
+    } else if ($base | path exists) {
+        rm $base
+    }
+    cp $source $draft
+    ^$nono profile promote pi-local
+}
+
 def --wrapped pi [...arguments: string] {
     let nono = ($env.HOME | path join ".local" "bin" "nono")
     let config_home = ($env.XDG_CONFIG_HOME? | default ($env.HOME | path join ".config"))
