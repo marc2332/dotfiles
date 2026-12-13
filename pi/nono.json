@@ -24,7 +24,9 @@
       "$HOME/.config/dotfiles",
       "$HOME/.config/direnv",
       "$HOME/.local/share/direnv",
+      "/nix/store",
       "/nix/var/nix/db",
+      "/usr/include",
       "/usr/libexec/gcc"
     ],
     "read_file": [
