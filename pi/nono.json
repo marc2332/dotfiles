@@ -12,6 +12,7 @@
       "$HOME/.mg/cache/submodules"
     ],
     "allow_file": [
+      "/dev/ptmx",
       "$HOME/.cargo/.global-cache",
       "$HOME/.cargo/.package-cache",
       "$HOME/.cargo/.package-cache-mutate"
