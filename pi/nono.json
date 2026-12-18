@@ -19,6 +19,7 @@
     ],
     "bypass_protection": ["$HOME/.gnupg"],
     "read": [
+      "$HOME/.volta",
       "$HOME/.local/share/pi-node",
       "$HOME/.local/share/gh/extensions",
       "$HOME/.config/dotfiles",
